@@ -4,7 +4,7 @@ set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "[*] Instalando paquetes de Termux..."
 mkdir -p "$PREFIX/../cache/apt/archives/partial"
-FREE=$(df -m "$PREFIX" | awk 'NR==2{print $4}')
+FREE=$(( $(df -k "$PREFIX" | awk 'NR==2{print $4}') / 1024 ))
 [ "$FREE" -lt 1500 ] && echo "[!] Solo tenes ${FREE}MB libres. Libera al menos 1.5GB." && exit 1
 pkg update -y
 # --no-install-recommends evita clang/llvm/pip (~700MB que no necesitamos)
