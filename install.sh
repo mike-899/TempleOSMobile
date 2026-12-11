@@ -3,8 +3,13 @@
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "[*] Instalando paquetes de Termux..."
+mkdir -p "$PREFIX/../cache/apt/archives/partial"
+FREE=$(df -m "$PREFIX" | awk 'NR==2{print $4}')
+[ "$FREE" -lt 1500 ] && echo "[!] Solo tenes ${FREE}MB libres. Libera al menos 1.5GB." && exit 1
 pkg update -y
-pkg install -y qemu-system-x86-64-headless qemu-utils python git curl
+# --no-install-recommends evita clang/llvm/pip (~700MB que no necesitamos)
+apt install -y --no-install-recommends qemu-system-x86-64-headless qemu-utils python git curl
+apt clean
 mkdir -p "$DIR/os"
 if [ ! -f "$DIR/os/TempleOS.ISO" ]; then
   echo "[*] Descargando el TempleOS real (templeos.org)..."
