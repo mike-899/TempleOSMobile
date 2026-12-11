@@ -1,0 +1,15 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:monospace;overflow:hidden;touch-action:none}
+body{display:flex;flex-direction:column;height:100dvh}
+#screen{position:relative;width:100%;aspect-ratio:4/3;background:#0000aa;flex:none}
+#vnc{position:absolute;inset:0}
+#vnc canvas{width:100%!important;height:100%!important;image-rendering:pixelated}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ff5;background:#0000aa}
+#bar,#mbtn{display:flex;flex:none}
+button{flex:1;margin:2px;padding:9px 2px;font:bold 13px monospace;background:#fff;color:#0000aa;border:2px solid #55f;border-radius:0}
+button.on,button:active{background:#0000aa;color:#ff5}
+#txt{position:absolute;left:-999px;opacity:0}
+#pad{flex:1;min-height:80px;margin:2px;border:2px dashed #55f;background:repeating-linear-gradient(45deg,#000010,#000010 8px,#00001c 8px,#00001c 16px);display:flex;align-items:flex-end;justify-content:center;font-size:10px;color:#557}
+#keys{flex:none;display:grid;grid-template-columns:repeat(8,1fr)}
+#keys button{padding:10px 0;font-size:11px}
+body.direct #pad span::after{content:" (modo directo: tocá la pantalla)"}
